@@ -27,3 +27,4 @@ Genel Başarı Metrikleri
 Metrik	Değer
 Doğruluk (Accuracy)	0.85
 F1-Skoru (Ağırlıklı)	0.84
+Proje linki: https://www.kaggle.com/code/pembegulozsarac/brain-tumor-cnn-classification
