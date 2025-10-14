@@ -1,30 +1,29 @@
-# Brain-Tumor-Classification
-Bu proje,Derin Öğrenme teknikleri kullanarak MRI (Manyetik Rezonans Görüntüleme) taramalarından elde edilen beyin tümörü görüntülerini otomatik olarak sınıflandırmayı amaçlar. Model, Glioma, Menenjiyom, Hipofiz tümörlerini tespit etme ve sağlıklı (Notümör) görüntüleri ayırt etme yeteneği açısından değerlendirilmiştir. Erken ve doğru teşhis, beyin tümörü tedavisinin başarısında kritik rol oynar. 
-Bu projenin temel amacı, en yaygın beyin tümörü türleri olan Glioma, Menenjiyom, Hipofiz ve Tümörsüz sınıfları arasında güvenilir ayrım yapmasını sağlamaktır.
-# Dataset
-Veriseti 7023 MRI beyin görüntüsünden oluşan 4 sınıflı (Glioma, Menenjiyom, Hipofiz ve Tümörsüz) brain tumor mri datasettir.
-# Proje
-Bu projede, beynin MR görüntülerinden tümör türlerini otomatik olarak sınıflandırmak için Derin Öğrenme yaklaşımı benimsenmiştir.
+# Beyin Tümörü Sınıflandırması Projesi - Akbank Derin Öğrenme Bootcamp
 
-1. Veri Hazırlığı ve Ön İşleme
-Veri Seti: Proje, MR görüntülerinden oluşan bir veri seti üzerinde eğitilmiştir. Bu veri seti, dört ana kategoriye ayrılmıştır: glioma, meningioma, pituitary ve notumor.
+Bu proje, Akbank Derin Öğrenme Bootcamp'i kapsamında geliştirilmiştir. Proje, MR görüntülerinden beyin tümörlerini dört farklı sınıfa (glioma, meningioma, pituitary, notumor) ayıran bir Konvolüsyonel Sinir Ağı (CNN) modeli içermektedir.
 
-Görüntü İşleme: Tüm görüntüler, model girişine uygun hale getirilmek için yeniden boyutlandırılmış (örneğin 224x224 piksel), normalleştirilmiş ve gerekli durumlarda veri artırma (data augmentation) teknikleri (rastgele döndürme, kaydırma, çevirme) uygulanmıştır. Bu, modelin genelleme yeteneğini artırmak için kritik bir adımdır.
+## Projenin Amacı 
 
-2. Model Mimarisi
-Temel Mimari: Görüntü sınıflandırma görevleri için en başarılı yaklaşımlardan biri olan Evrişimli Sinir Ağları (CNN) kullanılmıştır.
-3. Eğitim ve Değerlendirme
-Optimizasyon: Model, Keras/TensorFlow çatısı altında bir optimizasyon algoritması (muhtemelen Adam veya RMSprop) kullanılarak eğitilmiştir.
+Bu projenin temel amacı, derin öğrenme teknikleri kullanarak beyin MR görüntülerinden tümör tespiti ve sınıflandırması yapmaktır. Geliştirilen CNN modelinin, yüksek doğrulukla farklı tümör tiplerini ayırt etmesi hedeflenmektedir.
 
-Kayıp Fonksiyonu: Çok sınıflı bir problem olduğu için Kategorik Çapraz Entropi (Categorical Cross-Entropy) kayıp fonksiyonu kullanılmıştır.
+## Veri Seti 
 
-Değerlendirme: Eğitimi tamamlanan model, 1311 test örneği üzerinde tahminler yaparak bağımsız bir test veri setinde değerlendirilmiştir. Performans, Doğruluk (Accuracy), Kesinlik (Precision), Duyarlılık (Recall) ve F1-Skoru metrikleri üzerinden analiz edilmiştir.
+Projede "Brain Tumor MRI Dataset" kullanılmıştır. Veri seti, 4 farklı sınıfta toplam 7,022 adet MR görüntüsü içermektedir.
 
- Model Performansı ve Sonuçların Analizi
-Eğitilen model, 1311 test örneği üzerinde değerlendirilmiş ve genel olarak yüksek bir başarı göstermiştir.
+***Sınıflar:** Glioma, Meningioma, Pituitary (Hipofiz), No Tumor (Tümörsüz) 
+**Veri Seti Linki:** [https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset)
 
-Genel Başarı Metrikleri
-Metrik	Değer
-Doğruluk (Accuracy)	0.85
-F1-Skoru (Ağırlıklı)	0.84
-Proje linki: https://www.kaggle.com/code/pembegulozsarac/brain-tumor-cnn-classification
+## Kullanılan Yöntemler 
+
+**Veri Ön İşleme:** Görüntüler 224x224 piksel olarak yeniden boyutlandırılmış ve normalize edilmiştir[cite: 19].
+**Veri Artırma (Data Augmentation):** Overfitting'i önlemek ve modelin genelleme yeteneğini artırmak için eğitim verilerine döndürme, yatay çevirme, zoom gibi çeşitli artırma teknikleri uygulanmıştır.
+Model Mimarisi:** Projede sıralı (Sequential) bir CNN modeli kullanılmıştır. Model; Konvolüsyon (Conv2D), Havuzlama (MaxPooling2D), Seyreltme (Dropout) ve Tam Bağlantılı (Dense) katmanlardan oluşmaktadır. Aktivasyon fonksiyonu olarak ReLU ve Softmax kullanılmıştır.
+
+## Elde Edilen Sonuçlar
+
+Geliştirilen model, test verisi üzerinde **%85 doğruluk (accuracy)** ve **%84 ağırlıklı F1-Skoru** elde etmiştir. Sınıflandırma raporu ve karışıklık matrisi (confusion matrix) modelin her bir sınıftaki başarımını detaylı olarak göstermektedir.
+
+## Kaggle Notebook Linki 
+
+Projenin tüm adımlarını içeren Kaggle notebook'una aşağıdaki linkten ulaşabilirsiniz:
+https://www.kaggle.com/code/pembegulozsarac/brain-tumor-cnn-classification
